@@ -39,11 +39,28 @@ lower bounds, and direct measurement. Findings are published either way.
 
 ## In flight
 
-- **Random sparse graphs under the iterative semantics** — the decisive
-  remaining experiment. Theory predicts degree growth on this family; the
-  structured families showed none. Result lands here when measured.
 - Lean toolchain build + axiom check (download interrupted; resumes on
   network recovery).
+
+## Random sparse graphs — DONE (6 Dec 2026)
+
+The decisive experiment ran: 71 oracle-verified non-3-colourable random
+sparse graphs (n = 15–80, incl. 29 K4-free) under the repo's iterative
+semantics. **Minimum refutation degree is FLAT at 3 — no growth at all,**
+below even the claim's degree 4. This is the strongest pro-claim evidence
+produced anywhere so far, and it does not contradict FOCS 2023 (that bound
+governs the one-shot system). It still does not rescue the claim: the
+verified M₃(C₇) counterexample and the missing completeness theorem stand,
+and the shipped solver itself dies on cost (600 s timeout at n = 50 on
+graphs the math refutes at degree 3). Full record:
+`evaluations/pvsnp-random-sparse-degree-2026-12-06.md`.
+
+## P-256 ECDLP challenge
+
+The same desk verified the `ECDLP-PROOF-V01` challenge point
+(hash_to_curve("p-256 is broken"), RFC 9380) byte-for-byte and audited
+P-256 against every known weak-curve class: it passes all of them.
+Provenance + literature dossier: `provenance-and-literature-2026-12-06.md`.
 
 ## Records
 
@@ -55,6 +72,8 @@ lower bounds, and direct measurement. Findings are published either way.
 - `evaluations/pvsnp-lower-bounds-2026-12-06.md` — published lower bounds
 - `evaluations/pvsnp-degree-sweep-2026-12-06.md` — minimum-degree measurement
   under both closure semantics
+- `evaluations/pvsnp-random-sparse-degree-2026-12-06.md` — random sparse
+  graphs under the iterative semantics: degree flat at 3 (see above)
 - `evaluations/pvsnp-model-swarm-2026-12-05.md` — independent model review
   (transport-blocked, honest zero)
 - `evaluations/pvsnp-devin-lane-2026-12-05.md` — Devin lane record
