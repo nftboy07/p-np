@@ -84,3 +84,55 @@ Nothing in this lane softens the verdict; everything hardens it. The
 claim's refutation now stands on (a) a bit-exactly reproduced small
 counterexample with shipped artefacts, and (b) a proof chain whose two
 previously soft steps are closed in `verification/IMPOSSIBILITY-PROOF.md`.
+
+---
+
+## Addendum (same day, second pass): corroboration + positive mathematics
+
+Continuation of the independent campaign. All artefacts ship in
+`verification/`; every number below reproduces from the shipped Python.
+
+### Corroboration lane — closed out
+
+- Issue #2's full family table reproduced at degree 4 (8/8 rows exact):
+  the three C5-column instances refute, all five C7/C9-column instances
+  saturate with `verify_closed` certification; table in
+  `verification/DEGREE-STRUCTURE-NOTES.md` §4.
+- Every instance's non-3-colourability independently re-verified by exact
+  DSATUR (`verification/dsatur_check.py`) — fixing the one gap in the
+  original campaign (the brute-force oracle's node cap on M4(C9)).
+- Scheduling-independence verified: degree-priority vs FIFO closures
+  saturate at identical row counts on the counterexample (9,338 rows /
+  19,866 mults). The saturation is a true invariant.
+- d = 5 refutes M3(C7) in ~6 s (dim 20,103): minimum degree exactly 5,
+  corroborating the investigation's corrected narrative.
+
+### Positive mathematics — two artefacts
+
+1. **`verification/TREEWIDTH-THEOREM.md`** — proof architecture + all key
+   lemmas proved for: non-3-colourable graphs of treewidth tw have
+   Derives refutations of degree <= max(3, 2(tw+1)+1). The in-bag ideal-
+   completeness lemma (the algebraic heart) is proved in full; the DP
+   composition is at honest proof-sketch granularity with the remaining
+   2-3 pages of routine bookkeeping flagged. Explains mechanistically why
+   the bounded-treewidth Mycielskian family cannot carry asymptotic
+   hardness.
+2. **`verification/DEGREE-STRUCTURE-NOTES.md`** — measurements and the
+   sharply-posed fold-depth conjecture:
+   - iteration matters at degree 3 (one-round span != iterative fixpoint
+     on essentially all graphs; contraction quantified);
+   - adding one triangle-creating edge drops minimum degree by exactly
+     one in all tested cases (M4: 4->3, M5: 4->3, M3(C7): 5->4);
+   - conjecture: minimum degree = 3 + Hajós costly-merge depth of the
+     4-critical core — consistent with every measurement in both
+     campaigns, falsifiable, no known lower-bound method.
+
+### Net assessment after both passes
+
+The original campaign's verdict survives independent scrutiny on every
+load-bearing element. Its three weaknesses are now partially repaired:
+evidence exists in-repo (this directory), the Derives-vs-PC scrutiny is
+written out at referee level, and the encoding transfer is proved rather
+than estimated. The positive residue (treewidth theorem + degree-
+structure measurements) is genuine new knowledge of exactly the kind the
+"prove-or-break" mandate calls for.
