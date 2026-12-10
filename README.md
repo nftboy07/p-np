@@ -94,6 +94,10 @@ Provenance + literature dossier: `provenance-and-literature-2026-12-06.md`.
 - `evaluations/pvsnp-model-swarm-2026-12-05.md` — independent model review
   (transport-blocked, honest zero)
 - `evaluations/pvsnp-devin-lane-2026-12-05.md` — Devin lane record
+- `evaluations/pvsnp-independent-verification-2026-12-10.md` — independent
+  reproduction with **shipped artefacts** (`verification/`): bit-exact
+  counterexample reproduction, d=5 measurement, and the end-to-end
+  impossibility proof with the two previously soft steps closed
 - `harvest/` — everything public about the claim: GitHub, X/Twitter, web
   (one substantive external review exists; zero independent uptake)
 
